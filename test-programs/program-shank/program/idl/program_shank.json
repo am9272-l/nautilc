@@ -6,15 +6,27 @@
       "name": "CreatePerson",
       "accounts": [
         {
-          "name": "personAccount",
+          "name": "autoincAccount",
+          "isMut": true,
+          "isSigner": false,
+          "desc": "The account for autoincrementing this table"
+        },
+        {
+          "name": "newAccount",
           "isMut": true,
           "isSigner": false,
           "desc": "The account that will represent the Person being created"
         },
         {
-          "name": "payer",
+          "name": "authority",
+          "isMut": false,
+          "isSigner": true,
+          "desc": "Record authority"
+        },
+        {
+          "name": "feePayer",
           "isMut": true,
-          "isSigner": false,
+          "isSigner": true,
           "desc": "Fee payer"
         },
         {
@@ -41,16 +53,22 @@
       "name": "DeletePerson",
       "accounts": [
         {
-          "name": "personAccount",
-          "isMut": false,
-          "isSigner": false,
-          "desc": "The account representing the Person being deleted"
-        },
-        {
-          "name": "payer",
+          "name": "targetAccount",
           "isMut": true,
           "isSigner": false,
-          "desc": "Fee payer & one who will receive the claimed rent"
+          "desc": "The account that will represent the Person being deleted"
+        },
+        {
+          "name": "authority",
+          "isMut": false,
+          "isSigner": true,
+          "desc": "Record authority"
+        },
+        {
+          "name": "feePayer",
+          "isMut": true,
+          "isSigner": true,
+          "desc": "Fee payer"
         }
       ],
       "args": [],
@@ -63,16 +81,28 @@
       "name": "UpdatePerson",
       "accounts": [
         {
-          "name": "personAccount",
-          "isMut": false,
-          "isSigner": false,
-          "desc": "The account representing the Person being updated"
-        },
-        {
-          "name": "payer",
+          "name": "newAccount",
           "isMut": true,
           "isSigner": false,
+          "desc": "The account that will represent the Person being updated"
+        },
+        {
+          "name": "authority",
+          "isMut": false,
+          "isSigner": true,
+          "desc": "Record authority"
+        },
+        {
+          "name": "feePayer",
+          "isMut": true,
+          "isSigner": true,
           "desc": "Fee payer"
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "desc": "The System Program"
         }
       ],
       "args": [
