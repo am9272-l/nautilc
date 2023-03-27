@@ -1,5 +1,3 @@
-use crate::properties::NautilusAccountInfo;
-
 #[derive(borsh::BorshDeserialize, borsh::BorshSerialize, Clone)]
 pub struct Wallet<'a> {
     pub account_info: solana_program::account_info::AccountInfo<'a>,
@@ -46,7 +44,7 @@ impl<'a> crate::properties::NautilusAccountInfo<'a> for Wallet<'a> {
 }
 
 impl<'a> crate::properties::NautilusTransferLamports<'a> for Wallet<'a> {
-    fn transfer_lamports<T: crate::properties::NautilusAccountInfo<'a>>(
+    fn transfer_lamports<T: crate::properties::NautilusAccountInfo<'a> + 'a>(
         self,
         to: T,
         amount: u64,
@@ -62,6 +60,8 @@ impl<'a> crate::properties::NautilusTransferLamports<'a> for Wallet<'a> {
 
 impl<'a> crate::properties::NautilusCreate<'a> for crate::properties::Create<'a, Wallet<'a>> {
     fn create(&self) -> solana_program::entrypoint::ProgramResult {
+        use crate::properties::NautilusAccountInfo;
+
         let payer = self.fee_payer.clone();
         let system_program = self.system_program.clone();
         solana_program::program::invoke(
@@ -84,6 +84,8 @@ impl<'a> crate::properties::NautilusCreate<'a> for crate::properties::Create<'a,
         &self,
         payer: T,
     ) -> solana_program::entrypoint::ProgramResult {
+        use crate::properties::NautilusAccountInfo;
+
         let system_program = self.system_program.clone();
         solana_program::program::invoke(
             &solana_program::system_instruction::create_account(
