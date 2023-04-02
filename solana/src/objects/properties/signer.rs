@@ -1,3 +1,5 @@
+use std::marker::PhantomData;
+
 use solana_program::{
     account_info::{AccountInfo, IntoAccountInfo},
     program_error::ProgramError,
@@ -8,15 +10,15 @@ use crate::NautilusAccountInfo;
 
 #[derive(Clone)]
 pub struct Signer<'a, T: NautilusAccountInfo<'a> + 'a> {
-    _phantom_data: Option<AccountInfo<'a>>,
+    phantom: PhantomData<&'a T>,
     pub self_account: T,
 }
 
 impl<'a, T: NautilusAccountInfo<'a> + 'a> Signer<'a, T> {
     pub fn new(self_account: T) -> Self {
         Self {
-            _phantom_data: None,
             self_account,
+            phantom: PhantomData,
         }
     }
 }
