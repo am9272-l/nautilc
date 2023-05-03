@@ -1,3 +1,5 @@
+//! Testing data records (PDAs).
+use nautilus::splogger::{info, Splog};
 use nautilus::*;
 
 #[nautilus]
@@ -5,7 +7,7 @@ mod program_nautilus {
     // Right now, the Nautilus Index must be initialized ahead of time.
     // Perhaps we can do this with the CLI.
     fn initialize<'a>(mut nautilus_index: Create<'a, NautilusIndex<'a>>) -> ProgramResult {
-        splog_info!("Index size: {}", nautilus_index.span()?);
+        info!("Index size: {}", nautilus_index.span()?);
         //
         // /* Business Logic */
         //
@@ -19,8 +21,8 @@ mod program_nautilus {
         name: String,
         authority: Pubkey,
     ) -> ProgramResult {
-        splog_info!("-- New Person:        {}", &new_person.key());
-        splog_info!("-- Authority:         {}", &authority);
+        info!("-- New Person:        {}", &new_person.key());
+        info!("-- Authority:         {}", &authority);
         //
         // /* Business Logic */
         //
@@ -44,7 +46,7 @@ mod program_nautilus {
         house_number: u8,
         street: String,
     ) -> ProgramResult {
-        splog_info!("-- New Home: {}", &new_home.key());
+        info!("-- New Home: {}", &new_home.key());
         //
         // /* Business Logic */
         //
@@ -69,7 +71,7 @@ mod program_nautilus {
         purchase_authority: Pubkey,
         operating_authority: Pubkey,
     ) -> ProgramResult {
-        splog_info!("-- New Car: {}", &new_car.key());
+        info!("-- New Car: {}", &new_car.key());
         //
         // /* Business Logic */
         //
@@ -124,59 +126,31 @@ pub trait TestPrint {
     fn print(&self);
 }
 
-impl TestPrint for Token<'_> {
-    fn print(&self) {
-        splog_info!("-- Token: {}", self.key());
-        print_mint_data(&self.mint.data);
-        print_metadata_data(&self.metadata.data);
-    }
-}
-
 impl TestPrint for Record<'_, Person> {
     fn print(&self) {
-        splog_info!("-- Person: {}", self.key());
-        splog_info!("      ID:             {}", self.data.id);
-        splog_info!("      Name:           {}", self.data.name);
-        splog_info!("      Authority:      {}", self.data.authority);
+        info!("-- Person: {}", self.key());
+        info!("      ID:             {}", self.data.id);
+        info!("      Name:           {}", self.data.name);
+        info!("      Authority:      {}", self.data.authority);
     }
 }
 
 impl TestPrint for Record<'_, Home> {
     fn print(&self) {
-        splog_info!("-- Home: {}", self.key());
-        splog_info!("      ID:             {}", self.data.id);
-        splog_info!("      House Number:   {}", self.data.house_number);
-        splog_info!("      Street:         {}", self.data.street);
+        info!("-- Home: {}", self.key());
+        info!("      ID:             {}", self.data.id);
+        info!("      House Number:   {}", self.data.house_number);
+        info!("      Street:         {}", self.data.street);
     }
 }
 
 impl TestPrint for Record<'_, Car> {
     fn print(&self) {
-        splog_info!("-- Car: {}", self.key());
-        splog_info!("      ID:             {}", self.data.id);
-        splog_info!("      Make:           {}", self.data.make);
-        splog_info!("      Model:          {}", self.data.model);
-        splog_info!("      Purchase Auth:  {}", self.data.purchase_authority);
-        splog_info!("      Operating Auth: {}", self.data.operating_authority);
+        info!("-- Car: {}", self.key());
+        info!("      ID:             {}", self.data.id);
+        info!("      Make:           {}", self.data.make);
+        info!("      Model:          {}", self.data.model);
+        info!("      Purchase Auth:  {}", self.data.purchase_authority);
+        info!("      Operating Auth: {}", self.data.operating_authority);
     }
-}
-
-fn print_mint_data(data: &MintState) {
-    splog_info!("-- Mint Data:");
-    splog_info!("  Mint Authority:         {:#?}", data.mint_authority);
-    splog_info!("  Supply:                 {}", data.supply);
-    splog_info!("  Decimals:               {}", data.decimals);
-    splog_info!("  Is Initialized:         {}", data.is_initialized);
-    splog_info!("  Freeze Authority:       {:#?}", data.freeze_authority);
-}
-
-fn print_metadata_data(data: &MetadataState) {
-    splog_info!("-- Metadata Data:");
-    splog_info!("  Mint:                   {:#?}", data.mint);
-    splog_info!("  Primary Sale Happened:  {}", data.primary_sale_happened);
-    splog_info!("  Is Mutable:             {}", data.is_mutable);
-    splog_info!("  Edition Nonce:          {:#?}", data.edition_nonce);
-    splog_info!("  Title:                  {}", data.data.name);
-    splog_info!("  Symbol:                 {}", data.data.symbol);
-    splog_info!("  URI:                    {}", data.data.uri);
 }
